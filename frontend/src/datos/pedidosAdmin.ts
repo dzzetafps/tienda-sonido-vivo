@@ -1,4 +1,4 @@
-import { obtenerPedidos } from './pedidosService.js'
+import { listarPedidos } from './pedidosApi'
 import type { EstadoPedido, Pedido } from '../tipos/Pedido'
 
 export interface ResumenEstado {
@@ -28,9 +28,9 @@ export function codigoPedido(id: string) {
   return id.slice(0, 8).toUpperCase()
 }
 
-export function leerPedidos(): { pedidos: Pedido[]; error: string } {
+export async function leerPedidos(): Promise<{ pedidos: Pedido[]; error: string }> {
   try {
-    return { pedidos: obtenerPedidos(), error: '' }
+    return { pedidos: await listarPedidos(), error: '' }
   } catch (error) {
     return { pedidos: [], error: error instanceof Error ? error.message : 'No se pudieron cargar los pedidos.' }
   }

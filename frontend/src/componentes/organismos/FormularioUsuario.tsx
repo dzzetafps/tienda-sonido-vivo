@@ -124,19 +124,21 @@ function FormularioUsuario({ modo, usuarioInicial, ocupado = false, onGuardar, o
             error={errores.rut}
             soloLectura={modo === 'editar'}
             ayuda={modo === 'editar' ? 'El RUT no se puede modificar.' : 'Con dígito verificador, por ejemplo 12345678-9.'}
+            autoComplete="off"
+            placeholder="12345678-9"
           />
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Correo" id="usuario-correo" tipo="email" valor={correo} alCambiar={setCorreo} error={errores.correo} />
+          <CampoFormulario etiqueta="Correo" id="usuario-correo" tipo="email" valor={correo} alCambiar={setCorreo} error={errores.correo} autoComplete="off" placeholder="nombre@correo.cl" />
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Nombre" id="usuario-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} />
+          <CampoFormulario etiqueta="Nombre" id="usuario-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} autoComplete="off" />
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Apellidos" id="usuario-apellidos" tipo="text" valor={apellidos} alCambiar={setApellidos} error={errores.apellidos} />
+          <CampoFormulario etiqueta="Apellidos" id="usuario-apellidos" tipo="text" valor={apellidos} alCambiar={setApellidos} error={errores.apellidos} autoComplete="off" />
         </div>
 
         <div className="col-12 col-md-6">
@@ -197,7 +199,7 @@ function FormularioUsuario({ modo, usuarioInicial, ocupado = false, onGuardar, o
         </div>
 
         <div className="col-12">
-          <CampoFormulario etiqueta="Dirección" id="usuario-direccion" tipo="text" valor={direccion} alCambiar={setDireccion} error={errores.direccion} />
+          <CampoFormulario etiqueta="Dirección" id="usuario-direccion" tipo="text" valor={direccion} alCambiar={setDireccion} error={errores.direccion} autoComplete="off" placeholder="Ej: Avenida Libertad 123" />
         </div>
 
         <div className="col-12 col-md-6">
@@ -209,6 +211,7 @@ function FormularioUsuario({ modo, usuarioInicial, ocupado = false, onGuardar, o
             alCambiar={setContrasena}
             error={errores.contrasena}
             ayuda={modo === 'nuevo' ? 'Entre 4 y 10 caracteres.' : 'Opcional. Déjala vacía para mantener la actual.'}
+            autoComplete="new-password"
           />
         </div>
       </div>

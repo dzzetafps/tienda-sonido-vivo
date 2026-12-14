@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import TarjetaIndicador from '../componentes/moleculas/TarjetaIndicador'
 import TablaMasVendidos from '../componentes/organismos/TablaMasVendidos'
@@ -7,13 +7,31 @@ import TablaStockBajo from '../componentes/organismos/TablaStockBajo'
 import { calcularValorInventario, leerCatalogo, productosConStockBajo } from '../datos/catalogoAdmin'
 import { formatearPrecio } from '../datos/formatos'
 import { calcularTotalVendido, leerPedidos, pedidosVigentes, productosMasVendidos, resumirPorEstado } from '../datos/pedidosAdmin'
+import type { Pedido } from '../tipos/Pedido'
+import type { Producto } from '../tipos/Producto'
 
 const opcionesLimite = [2, 3, 5]
 
 function AdminReportes() {
-  const [catalogo] = useState(leerCatalogo)
-  const [ventas] = useState(leerPedidos)
+  const [catalogo, setCatalogo] = useState<{ productos: Producto[]; error: string }>({ productos: [], error: '' })
+  const [ventas, setVentas] = useState<{ pedidos: Pedido[]; error: string }>({ pedidos: [], error: '' })
+  const [cargandoDatos, setCargandoDatos] = useState(true)
   const [limite, setLimite] = useState(3)
+
+  useEffect(() => {
+    let activo = true
+
+    Promise.all([leerCatalogo(), leerPedidos()]).then(([datosCatalogo, datosVentas]) => {
+      if (!activo) return
+      setCatalogo(datosCatalogo)
+      setVentas(datosVentas)
+      setCargandoDatos(false)
+    })
+
+    return () => {
+      activo = false
+    }
+  }, [])
 
   const vigentes = pedidosVigentes(ventas.pedidos)
   const indicadoresVentas = [
@@ -43,6 +61,8 @@ function AdminReportes() {
       </nav>
 
       <h1>Reportes</h1>
+
+      {cargandoDatos && <p role="status">Cargando reportes...</p>}
 
       <h2 className="h4 mt-4">Ventas</h2>
       <p className="text-secondary">Los pedidos cancelados no se suman a las ventas.</p>

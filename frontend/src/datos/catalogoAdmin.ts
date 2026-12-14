@@ -1,4 +1,4 @@
-import { obtenerProductos } from './productosService.js'
+import { obtenerProductos } from './productosApi'
 import type { Producto } from '../tipos/Producto'
 
 export interface ResumenCategoria {
@@ -8,9 +8,9 @@ export interface ResumenCategoria {
   valor: number
 }
 
-export function leerCatalogo(): { productos: Producto[]; error: string } {
+export async function leerCatalogo(): Promise<{ productos: Producto[]; error: string }> {
   try {
-    return { productos: obtenerProductos(), error: '' }
+    return { productos: await obtenerProductos(), error: '' }
   } catch (error) {
     return { productos: [], error: error instanceof Error ? error.message : 'No se pudo cargar el catálogo.' }
   }

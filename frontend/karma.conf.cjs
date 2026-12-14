@@ -22,14 +22,21 @@ module.exports = function (config) {
   config.set({
     basePath: '.',
     frameworks: ['jasmine'],
-    plugins: ['karma-jasmine', 'karma-chrome-launcher'],
+    plugins: ['karma-jasmine', 'karma-chrome-launcher', 'karma-coverage'],
     files: [
       { pattern: '.karma/tests.bundle.js', watched: false },
       { pattern: 'public/img/productos/**/*', included: false, watched: false },
     ],
     proxies: { '/img/productos/': '/base/public/img/productos/' },
     browsers: ['ChromeHeadless'],
-    reporters: ['progress'],
+    reporters: ['progress', 'coverage'],
+    coverageReporter: {
+      dir: 'coverage',
+      reporters: [
+        { type: 'html', subdir: '.' },
+        { type: 'text-summary' },
+      ],
+    },
     singleRun: true,
     autoWatch: false,
     failOnEmptyTestSuite: true,

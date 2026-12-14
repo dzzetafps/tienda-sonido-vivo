@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 
 import Navbar from './componentes/organismos/Navbar'
+import Footer from './componentes/organismos/Footer'
 import RutaAdmin from './componentes/organismos/RutaAdmin'
 import RutaProtegida from './componentes/organismos/RutaProtegida'
 
@@ -32,12 +33,12 @@ import MisPedidos from './paginas/MisPedidos'
 function App() {
   return (
     <>
-      <Navbar />
+      <header>
+        <Navbar />
+      </header>
 
       <main className="container py-5">
         <Routes>
-          {/* La Forma B exige sesión en las vistas salvo login y registro. */}
-          <Route element={<RutaProtegida />}>
           <Route path="/" element={<Inicio />} />
 
           <Route
@@ -54,7 +55,16 @@ function App() {
             path="/nosotros"
             element={<Nosotros />}
           />
-          </Route>
+
+          <Route
+            path="/blogs"
+            element={<Blogs />}
+          />
+
+          <Route
+            path="/blogs/:id"
+            element={<DetalleBlog />}
+          />
 
           <Route path="/login" element={<Login />} />
 
@@ -68,16 +78,6 @@ function App() {
             <Route
               path="/contacto"
               element={<Contacto />}
-            />
-
-            <Route
-              path="/blogs"
-              element={<Blogs />}
-            />
-
-            <Route
-              path="/blogs/:id"
-              element={<DetalleBlog />}
             />
           </Route>
 
@@ -192,6 +192,8 @@ function App() {
           </Route>
         </Routes>
       </main>
+
+      <Footer />
     </>
   )
 }
