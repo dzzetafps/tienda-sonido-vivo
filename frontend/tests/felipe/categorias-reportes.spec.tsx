@@ -50,7 +50,10 @@ describe('Felipe — categorías y reportes de productos', () => {
     let root: Root
 
     beforeEach(() => {
-      spyOn(Storage.prototype, 'getItem').and.returnValue(null)
+      spyOn(window, 'fetch').and.callFake((url) => {
+        const datos = String(url).includes('/api/pedidos') ? [] : productos
+        return Promise.resolve(new Response(JSON.stringify(datos), { status: 200 }))
+      })
       contenedor = document.createElement('div')
       document.body.appendChild(contenedor)
       root = createRoot(contenedor)
@@ -70,20 +73,30 @@ describe('Felipe — categorías y reportes de productos', () => {
       return tabla ? tabla.querySelectorAll('tbody tr').length : 0
     }
 
+    async function esperar(condicion: () => boolean) {
+      const limite = Date.now() + 2000
+      while (Date.now() < limite) {
+        await act(async () => { await new Promise<void>((resolver) => setTimeout(resolver, 10)) })
+        if (condicion()) return
+      }
+      throw new Error('No terminaron de cargar los reportes: ' + contenedor.textContent)
+    }
+
     it('al cambiar el límite se actualiza la tabla de stock bajo', async () => {
       await act(async () => {
         root.render(<MemoryRouter><AdminReportes /></MemoryRouter>)
       })
-      expect(filasStockBajo()).toBe(16)
+      await esperar(() => filasStockBajo() > 0)
+      expect(filasStockBajo()).toBe(1)
 
       await act(async () => {
         const selector = contenedor.querySelector<HTMLSelectElement>('#limite-stock')!
-        selector.value = '2'
+        selector.value = '5'
         selector.dispatchEvent(new Event('change', { bubbles: true }))
       })
 
-      expect(filasStockBajo()).toBe(11)
-      expect(contenedor.textContent).toContain('11 productos con stock igual o menor a 2 unidades')
+      expect(filasStockBajo()).toBe(2)
+      expect(contenedor.textContent).toContain('2 productos con stock igual o menor a 5 unidades')
     })
   })
 })
