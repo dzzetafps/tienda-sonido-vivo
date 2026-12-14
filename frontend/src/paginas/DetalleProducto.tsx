@@ -163,7 +163,7 @@ function DetalleProducto() {
             {!cargandoSesion && sesion?.rol !== 'cliente' && (
               <p className="mt-2 text-secondary">
                 {sesion ? 'Las compras requieren una cuenta de cliente.' : (
-                  <Link to="/login">Inicia sesión como cliente para comprar.</Link>
+                  <Link to="/login" state={{ desde: `/producto/${producto.codigo}` }}>Inicia sesión como cliente para comprar.</Link>
                 )}
               </p>
             )}

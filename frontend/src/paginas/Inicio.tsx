@@ -6,25 +6,16 @@ import { obtenerNovedadesActivas } from '../datos/novedadesApi'
 import type { Novedad } from '../datos/novedadesApi'
 import type { Producto } from '../tipos/Producto'
 import { mensajeError } from '../datos/api'
-import { useAuth } from '../context/useAuth'
 
 function Inicio() {
-  const { usuario, cargando } = useAuth()
-
   const [productos, setProductos] = useState<Producto[]>([])
   const [novedades, setNovedades] = useState<Novedad[]>([])
   const [errorProductos, setErrorProductos] = useState('')
   const [errorNovedades, setErrorNovedades] = useState('')
-  const [cargandoDatos, setCargandoDatos] = useState(false)
+  const [cargandoDatos, setCargandoDatos] = useState(true)
 
   useEffect(() => {
-    if (cargando || !usuario) return
-
     let activo = true
-
-    setCargandoDatos(true)
-    setErrorProductos('')
-    setErrorNovedades('')
 
     const cargarProductos = obtenerProductos()
       .then((datos) => {
@@ -62,7 +53,7 @@ function Inicio() {
     return () => {
       activo = false
     }
-  }, [usuario, cargando])
+  }, [])
 
   return (
     <>
@@ -85,19 +76,7 @@ function Inicio() {
         </Link>
       </section>
 
-      {cargando ? (
-        <p className="mt-4" role="status">
-          Recuperando sesión...
-        </p>
-      ) : !usuario ? (
-        <section className="mt-4">
-          <p>Inicia sesión para consultar nuestro catálogo y novedades.</p>
-
-          <Link className="btn btn-outline-primary" to="/login">
-            Iniciar sesión
-          </Link>
-        </section>
-      ) : cargandoDatos ? (
+      {cargandoDatos ? (
         <p className="mt-4" role="status">
           Cargando catálogo y novedades...
         </p>

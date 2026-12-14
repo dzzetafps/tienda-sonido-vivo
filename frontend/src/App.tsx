@@ -39,8 +39,6 @@ function App() {
 
       <main className="container py-5">
         <Routes>
-          {/* La Forma B exige sesión en las vistas salvo login y registro. */}
-          <Route element={<RutaProtegida />}>
           <Route path="/" element={<Inicio />} />
 
           <Route
@@ -57,7 +55,16 @@ function App() {
             path="/nosotros"
             element={<Nosotros />}
           />
-          </Route>
+
+          <Route
+            path="/blogs"
+            element={<Blogs />}
+          />
+
+          <Route
+            path="/blogs/:id"
+            element={<DetalleBlog />}
+          />
 
           <Route path="/login" element={<Login />} />
 
@@ -71,16 +78,6 @@ function App() {
             <Route
               path="/contacto"
               element={<Contacto />}
-            />
-
-            <Route
-              path="/blogs"
-              element={<Blogs />}
-            />
-
-            <Route
-              path="/blogs/:id"
-              element={<DetalleBlog />}
             />
           </Route>
 
