@@ -60,7 +60,7 @@ function FormularioContacto({ onEnviar }: FormularioContactoProps) {
   return (
     <form onSubmit={manejarEnvio} noValidate>
       <div className="mb-3">
-        <CampoFormulario etiqueta="Nombre" id="contacto-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} />
+        <CampoFormulario etiqueta="Nombre" id="contacto-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} autoComplete="name" placeholder="Ej: Camila Rojas" />
       </div>
       <div className="mb-3">
         <CampoFormulario
@@ -71,6 +71,8 @@ function FormularioContacto({ onEnviar }: FormularioContactoProps) {
           alCambiar={setCorreo}
           error={errores.correo}
           ayuda="Opcional. Escríbelo si quieres que te respondamos por correo."
+          autoComplete="email"
+          placeholder="nombre@correo.cl"
         />
       </div>
       <div className="mb-3">
@@ -79,6 +81,7 @@ function FormularioContacto({ onEnviar }: FormularioContactoProps) {
           id="contacto-comentario"
           className={errores.comentario ? 'form-control is-invalid' : 'form-control'}
           rows={6}
+          placeholder="Cuéntanos qué instrumento buscas o en qué te podemos ayudar"
           value={comentario}
           aria-invalid={Boolean(errores.comentario)}
           onChange={(evento) => setComentario(evento.target.value)}

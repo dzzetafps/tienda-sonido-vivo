@@ -9,6 +9,9 @@ interface CampoFormularioProps {
   error?: string
   soloLectura?: boolean
   ayuda?: string
+  autoComplete?: string
+  placeholder?: string
+  sugerencias?: string[]
 }
 
 function CampoFormulario({
@@ -20,7 +23,12 @@ function CampoFormulario({
   error = '',
   soloLectura = false,
   ayuda = '',
+  autoComplete,
+  placeholder,
+  sugerencias = [],
 }: CampoFormularioProps) {
+  const idLista = sugerencias.length > 0 ? `${id}-sugerencias` : undefined
+
   return (
     <div>
       <label className="form-label" htmlFor={id}>{etiqueta}</label>
@@ -31,7 +39,15 @@ function CampoFormulario({
         alCambiar={alCambiar}
         invalido={error !== ''}
         soloLectura={soloLectura}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        lista={idLista}
       />
+      {idLista && (
+        <datalist id={idLista}>
+          {sugerencias.map((sugerencia) => <option key={sugerencia} value={sugerencia} />)}
+        </datalist>
+      )}
       {error !== '' && <div className="invalid-feedback">{error}</div>}
       {ayuda !== '' && <div className="form-text">{ayuda}</div>}
     </div>

@@ -44,6 +44,19 @@ function Nosotros() {
         ))}
       </div>
 
+      <section className="mb-5" aria-labelledby="titulo-video">
+        <h2 id="titulo-video" className="h4">Conoce nuestros instrumentos</h2>
+        <div className="ratio ratio-16x9 border rounded overflow-hidden">
+          <iframe
+            src="https://www.youtube.com/embed/hP8wr-fCUnw"
+            title="Demostración de guitarras eléctricas"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+      </section>
+
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo" className="h4">Equipo desarrollador</h2>
         <ul className="list-group list-group-flush">

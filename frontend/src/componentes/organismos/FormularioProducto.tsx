@@ -5,6 +5,35 @@ import type { Producto } from '../../tipos/Producto'
 
 type ErroresProducto = Partial<Record<keyof Producto, string>>
 
+const marcasSugeridas = [
+  'Arturia',
+  'Audio-Tech.',
+  'Blue',
+  'Boss',
+  'Dunlop',
+  'Epiphone',
+  'Ernie Ball',
+  'Fender',
+  'Fishman',
+  'Focusrite',
+  'Hartke',
+  'Hercules',
+  'Ibanez',
+  'M-Audio',
+  'Marshall',
+  'Monster',
+  'MXR',
+  'Pearl',
+  'Roland',
+  'Sennheiser',
+  'Shure',
+  'Snark',
+  'Squier',
+  'Takamine',
+  'Yamaha',
+  'Zildjian',
+]
+
 interface FormularioProductoProps {
   modo: 'nuevo' | 'editar'
   categorias: string[]
@@ -91,6 +120,8 @@ function FormularioProducto({ modo, categorias, productoInicial, onGuardar, onCa
             error={errores.codigo}
             soloLectura={modo === 'editar'}
             ayuda={modo === 'editar' ? 'El código no se puede modificar.' : ''}
+            autoComplete="off"
+            placeholder="Ej: AC011"
           />
         </div>
 
@@ -110,15 +141,15 @@ function FormularioProducto({ modo, categorias, productoInicial, onGuardar, onCa
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Nombre" id="producto-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} />
+          <CampoFormulario etiqueta="Nombre" id="producto-nombre" tipo="text" valor={nombre} alCambiar={setNombre} error={errores.nombre} autoComplete="off" placeholder="Ej: Guitarra eléctrica Stratocaster" />
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Marca" id="producto-marca" tipo="text" valor={marca} alCambiar={setMarca} error={errores.marca} />
+          <CampoFormulario etiqueta="Marca" id="producto-marca" tipo="text" valor={marca} alCambiar={setMarca} error={errores.marca} autoComplete="off" sugerencias={marcasSugeridas} />
         </div>
 
         <div className="col-12 col-md-6">
-          <CampoFormulario etiqueta="Modelo" id="producto-modelo" tipo="text" valor={modelo} alCambiar={setModelo} error={errores.modelo} />
+          <CampoFormulario etiqueta="Modelo" id="producto-modelo" tipo="text" valor={modelo} alCambiar={setModelo} error={errores.modelo} autoComplete="off" />
         </div>
 
         <div className="col-12 col-md-6">
@@ -151,6 +182,8 @@ function FormularioProducto({ modo, categorias, productoInicial, onGuardar, onCa
             alCambiar={setImagen}
             error={errores.imagen}
             ayuda="Ejemplo: /img/productos/archivo.jpg"
+            autoComplete="off"
+            placeholder="/img/productos/archivo.jpg"
           />
         </div>
       </div>

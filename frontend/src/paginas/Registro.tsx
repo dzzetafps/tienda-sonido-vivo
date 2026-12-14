@@ -111,6 +111,12 @@ function Registro() {
       nuevosErrores.correo = 'El correo no puede superar los 100 caracteres.'
     }
 
+    if (!datos.fechaNacimiento) {
+      nuevosErrores.fechaNacimiento = 'La fecha de nacimiento es obligatoria.'
+    } else if (datos.fechaNacimiento >= new Date().toLocaleDateString('en-CA')) {
+      nuevosErrores.fechaNacimiento = 'La fecha de nacimiento debe ser anterior a hoy.'
+    }
+
     if (datos.rol !== 'cliente') nuevosErrores.rol = 'El rol permitido para el registro es Cliente.'
     if (!regionSeleccionada) nuevosErrores.region = 'Selecciona una región del listado.'
     if (!datos.comuna) {
@@ -167,7 +173,7 @@ function Registro() {
         <div className="card shadow-sm">
           <div className="card-body p-4 p-md-5">
             <h1 className="h2 mb-3" id="titulo-registro">Crear cuenta</h1>
-            <p className="text-secondary mb-4">Completa tus datos para registrarte en Sonido Vivo. La fecha de nacimiento es opcional.</p>
+            <p className="text-secondary mb-4">Completa tus datos para registrarte en Sonido Vivo.</p>
 
             <form onSubmit={validarFormulario} noValidate>
               <fieldset className="row g-3 mb-4" disabled={registrando}>
@@ -234,11 +240,14 @@ function Registro() {
                   {errores.confirmarContrasena && <div id="error-confirmar-contrasena" className="invalid-feedback" role="alert">{errores.confirmarContrasena}</div>}
                 </div>
                 <div className="col-12 col-sm-6">
-                  <label className="form-label" htmlFor="fecha-nacimiento">Fecha de nacimiento (opcional)</label>
+                  <label className="form-label" htmlFor="fecha-nacimiento">Fecha de nacimiento</label>
                   <input
-                    id="fecha-nacimiento" name="fechaNacimiento" type="date" autoComplete="bday" className="form-control"
+                    id="fecha-nacimiento" name="fechaNacimiento" type="date" autoComplete="bday" required
+                    className={`form-control${errores.fechaNacimiento ? ' is-invalid' : ''}`}
                     value={datos.fechaNacimiento} onChange={(evento) => actualizarCampo('fechaNacimiento', evento.target.value)}
+                    aria-invalid={Boolean(errores.fechaNacimiento)} aria-describedby={errores.fechaNacimiento ? 'error-fecha-nacimiento' : undefined}
                   />
+                  {errores.fechaNacimiento && <div id="error-fecha-nacimiento" className="invalid-feedback" role="alert">{errores.fechaNacimiento}</div>}
                 </div>
                 <div className="col-12 col-sm-6">
                   <label className="form-label" htmlFor="rol">Rol</label>

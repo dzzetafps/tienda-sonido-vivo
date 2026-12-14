@@ -10,6 +10,7 @@ import {
 
 import { obtenerProductos } from '../datos/productosApi'
 import type { Producto } from '../tipos/Producto'
+import type { Pedido } from '../tipos/Pedido'
 import { leerPedidos } from '../datos/pedidosAdmin'
 import { useAuth } from '../context/useAuth'
 
@@ -101,7 +102,25 @@ function AdminInicio() {
       activo = false
     }
   }, [usuario, cargando])
-  const [ventas] = useState(leerPedidos)
+  const [ventas, setVentas] = useState<{
+    pedidos: Pedido[]
+    error: string
+  }>({ pedidos: [], error: '' })
+
+  useEffect(() => {
+    if (cargando || !usuario) return
+
+    let activo = true
+
+    leerPedidos().then((resultado) => {
+      if (activo) setVentas(resultado)
+    })
+
+    return () => {
+      activo = false
+    }
+  }, [usuario, cargando])
+
   const [errorSalir, setErrorSalir] = useState('')
 
   const nombreSesion = usuario
