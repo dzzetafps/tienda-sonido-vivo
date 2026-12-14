@@ -1,120 +1,199 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Route, Routes } from 'react-router-dom'
+
+import Navbar from './componentes/organismos/Navbar'
+import Footer from './componentes/organismos/Footer'
+import RutaAdmin from './componentes/organismos/RutaAdmin'
+import RutaProtegida from './componentes/organismos/RutaProtegida'
+
+import Inicio from './paginas/Inicio'
+import Productos from './paginas/Productos'
+import Contacto from './paginas/Contacto'
+import Nosotros from './paginas/Nosotros'
+import Blogs from './paginas/Blogs'
+import DetalleBlog from './paginas/DetalleBlog'
+import DetalleProducto from './paginas/DetalleProducto'
+import Carrito from './paginas/Carrito'
+import Checkout from './paginas/Checkout'
+import CompraError from './paginas/CompraError'
+import CompraExitosa from './paginas/CompraExitosa'
+import Login from './paginas/Login'
+import Registro from './paginas/Registro'
+import AdminInicio from './paginas/AdminInicio'
+import AdminProductos from './paginas/AdminProductos'
+import AdminFormularioProducto from './paginas/AdminFormularioProducto'
+import AdminCategorias from './paginas/AdminCategorias'
+import AdminReportes from './paginas/AdminReportes'
+import AdminUsuarios from './paginas/AdminUsuarios'
+import AdminFormularioUsuario from './paginas/AdminFormularioUsuario'
+import AdminPedidos from './paginas/AdminPedidos'
+import AdminDetallePedido from './paginas/AdminDetallePedido'
+import AdminMensajes from './paginas/AdminMensajes'
+import MisPedidos from './paginas/MisPedidos'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <header>
+        <Navbar />
+      </header>
 
-      <div className="ticks"></div>
+      <main className="container py-5">
+        <Routes>
+          <Route path="/" element={<Inicio />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <Route
+            path="/productos"
+            element={<Productos />}
+          />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          <Route
+            path="/producto/:codigo"
+            element={<DetalleProducto />}
+          />
+
+          <Route
+            path="/nosotros"
+            element={<Nosotros />}
+          />
+
+          <Route
+            path="/blogs"
+            element={<Blogs />}
+          />
+
+          <Route
+            path="/blogs/:id"
+            element={<DetalleBlog />}
+          />
+
+          <Route path="/login" element={<Login />} />
+
+          <Route
+            path="/registro"
+            element={<Registro />}
+          />
+
+          {/* Rutas que requieren autenticacion */}
+          <Route element={<RutaProtegida />}>
+            <Route
+              path="/contacto"
+              element={<Contacto />}
+            />
+          </Route>
+
+          {/* Rutas exclusivas del cliente */}
+          <Route
+            element={<RutaAdmin roles={['cliente']} />}
+          >
+            <Route
+              path="/carrito"
+              element={<Carrito />}
+            />
+
+            <Route
+              path="/checkout"
+              element={<Checkout />}
+            />
+
+            <Route
+              path="/compra-error"
+              element={<CompraError />}
+            />
+
+            <Route
+              path="/compra-exitosa"
+              element={<CompraExitosa />}
+            />
+
+            <Route
+              path="/mis-pedidos"
+              element={<MisPedidos />}
+            />
+          </Route>
+
+          {/* Rutas exclusivas de administrador */}
+          <Route element={<RutaAdmin />}>
+            <Route
+              path="/admin"
+              element={<AdminInicio />}
+            />
+
+            <Route
+              path="/admin/productos"
+              element={<AdminProductos />}
+            />
+
+            <Route
+              path="/admin/productos/nuevo"
+              element={
+                <AdminFormularioProducto modo="nuevo" />
+              }
+            />
+
+            <Route
+              path="/admin/productos/editar/:codigo"
+              element={
+                <AdminFormularioProducto modo="editar" />
+              }
+            />
+
+            <Route
+              path="/admin/categorias"
+              element={<AdminCategorias />}
+            />
+
+            <Route
+              path="/admin/reportes"
+              element={<AdminReportes />}
+            />
+
+            <Route
+              path="/admin/usuarios"
+              element={<AdminUsuarios />}
+            />
+
+            <Route
+              path="/admin/usuarios/nuevo"
+              element={
+                <AdminFormularioUsuario modo="nuevo" />
+              }
+            />
+
+            <Route
+              path="/admin/usuarios/editar/:id"
+              element={
+                <AdminFormularioUsuario modo="editar" />
+              }
+            />
+
+            <Route
+              path="/admin/mensajes"
+              element={<AdminMensajes />}
+            />
+          </Route>
+
+          {/* Gestion de pedidos: administrador y vendedor */}
+          <Route
+            element={
+              <RutaAdmin
+                roles={['administrador', 'vendedor']}
+              />
+            }
+          >
+            <Route
+              path="/admin/pedidos"
+              element={<AdminPedidos />}
+            />
+
+            <Route
+              path="/admin/pedidos/:id"
+              element={<AdminDetallePedido />}
+            />
+          </Route>
+        </Routes>
+      </main>
+
+      <Footer />
     </>
   )
 }
